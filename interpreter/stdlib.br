@@ -1154,6 +1154,11 @@ def void exec_item(mut Interpreter interp, Item item):
             let sname = decl.name
             interp.set_struct_decl(sname, decl)
             register_type_methods(interp, sname, decl.type_methods)
+            # Bind the type name *before* evaluating its `type let|var` defaults: a constant is
+            # typically built from the struct itself (`type let Vec3 ZERO = Vec3(x = 0.0, ...)`).
+            # Its methods are registered below, but constructing the struct only needs the
+            # declaration (`set_struct_decl` above) and the name in scope.
+            env_define(interp.global_env, sname, Value.StructDef(sname), false)
             for tv in decl.type_vars:
                 let tv_val = eval_expr(interp, tv.default)
                 mut {string=Value} tv_store = interp.type_var_store
