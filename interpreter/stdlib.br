@@ -555,8 +555,8 @@ def bool values_equal(Value a, Value b):
                     if x.type_name != y.type_name:
                         false
                     else:
-                        var mut [(string, Value)] xs = []
-                        var mut [(string, Value)] ys = []
+                        mut [(string, Value)] xs = []
+                        mut [(string, Value)] ys = []
                         for f in x.fields:
                             if f.0 != "__ref_id":
                                 xs.push(f)

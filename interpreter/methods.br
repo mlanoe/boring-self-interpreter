@@ -291,7 +291,7 @@ def Value clone_value(mut Interpreter interp, Value v):
         Value.Object(inner):
             let ref_val = inner.get_field("__ref_id")
             if let _rid = ref_val:
-                var mut [(string, Value)] copied = []
+                mut [(string, Value)] copied = []
                 var i = 0
                 while i < inner.fields.length:
                     let name = inner.fields[i].0
@@ -1583,7 +1583,7 @@ def Value observed_method(mut Interpreter interp, Value wrapper, ObjectInner'act
         _: nil
     let result = call_method(interp, inner_v, method_name, args)
     if mutating:
-        var mut [Value] callbacks = []
+        mut [Value] callbacks = []
         for sub in interp.observed_subs:
             if sub.0 == target:
                 callbacks.push(sub.2)
@@ -2175,7 +2175,7 @@ def Value call_method(mut Interpreter interp, Value recv, string method_name, [V
                         si = si + 1
                     val_array(sorted_arr)
                 "reversed":
-                    var mut result = arr
+                    var result = arr
                     result = result.reversed()
                     val_array(result)
                 "any":

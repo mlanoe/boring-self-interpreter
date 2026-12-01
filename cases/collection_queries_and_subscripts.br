@@ -20,7 +20,7 @@ struct CustomMap:
         self.keys.push(k)
         self.vals.push(v)
 
-let mut m = CustomMap(keys = ["a", "b"], vals = [10, 20])
+mut m = CustomMap(keys = ["a", "b"], vals = [10, 20])
 print m["a"]
 m["a"] = 99
 print m["a"]
@@ -65,7 +65,7 @@ struct Counter:
         self.current = self.current + 1
         val
 
-let mut cnt = Counter(current = 1, max = 4)
+mut cnt = Counter(current = 1, max = 4)
 mut [int] from_iter = []
 for c in cnt:
     from_iter.push(c)
@@ -81,7 +81,7 @@ struct Grid:
     def void set(int row, int col, int value):
         self.cells[row * 3 + col] = value
 
-let mut g = Grid(cells = [0, 0, 0, 0, 0, 0, 0, 0, 0])
+mut g = Grid(cells = [0, 0, 0, 0, 0, 0, 0, 0, 0])
 g[row = 1, col = 2] = 42
 print g[row = 1, col = 2]
 

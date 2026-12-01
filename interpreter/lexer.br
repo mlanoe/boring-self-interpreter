@@ -297,7 +297,7 @@ def bool prev_is_arrow([string] line, int k):
 # `line` = chars of a window of whole lines; `tick` = offset of the tick in it.
 # Mirrors `fn_header_open` in src/lexer/mod.rs.
 def bool fn_header_open([string] line, int tick):
-    var mut open = [0]
+    mut open = [0]
     open.clear()
     var k = 0
     while k < tick:
@@ -356,7 +356,7 @@ def bool tick_in_fn_header([string] chars, int i):
             if chars[end] == "\n":
                 ends += 1
             end += 1
-        var mut window = [""]
+        mut window = [""]
         window.clear()
         var w = start
         while w < end:

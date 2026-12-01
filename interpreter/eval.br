@@ -308,7 +308,7 @@ def Value eval_expr(mut Interpreter interp, Expr expr):
                 _: nil
             let callee = eval_expr(interp, callee_expr)
             let hints = call_hint_types(interp, callee, args.length)
-            var mut arg_vals = eval_args_with_hints(interp, args, hints)
+            mut arg_vals = eval_args_with_hints(interp, args, hints)
             # An argument that threw (`print early(1)`): propagate it, don't call with Nil.
             if interp.has_pending_throw:
                 return Value.Nil
@@ -528,7 +528,7 @@ def Value eval_expr(mut Interpreter interp, Expr expr):
                     _: nil
             check_mutating_method_call(interp, recv_expr, recv, method)
             let hints = method_hint_types(interp, recv, method, args.length)
-            var mut arg_vals = eval_args_with_hints(interp, args, hints)
+            mut arg_vals = eval_args_with_hints(interp, args, hints)
             if interp.has_pending_throw:
                 return Value.Nil
             # Storing a by-value struct parameter into a collection stores a copy.

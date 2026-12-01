@@ -1809,7 +1809,7 @@ def [Value] collect_array_block(mut Interpreter interp, ClosureBody body, Env? c
     interp.current_env = new_env(captured)
     let saved_site_on = interp.block_site_on
     let saved_site = interp.block_site
-    var mut [Value] values = []
+    var [Value] values = []
     match body:
         ClosureBody.Block(stmts):
             var tagged = false

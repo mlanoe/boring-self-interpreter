@@ -246,7 +246,7 @@ struct Sockets:
 
     # Fills a copy of `buf`; returns it with the byte count (0 for `read_exact`).
     def ([uint8], int) readInto(int id, [uint8] buf, bool exact) throws:
-        var mut [uint8] bytes = buf
+        mut [uint8] bytes = buf
         if exact:
             let ok = try? self.streams[id].read_exact(bytes)
             guard let _ = ok else throw "read_exact failed"
